@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24.4738" height="24.4738" viewBox="0 0 24.4738 24.4738" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Star 1">
+<use xlink:href="#stroke0_0_17" fill="#98C751"/>
+<use xlink:href="#stroke0_0_17" fill="url(#paint0_linear_0_17)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_17" x1="12.2369" y1="-3.76308" x2="12.2369" y2="28.2369" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFF71B"/>
+<stop offset="1" stop-color="#639910" stop-opacity="0"/>
+</linearGradient>
+<path id="stroke0_0_17" d="M10.3612 1.30593C11.0055 -0.43531 13.4683 -0.435308 14.1126 1.30593L16.2392 7.05298C16.4418 7.60042 16.8734 8.03204 17.4209 8.23461L23.1679 10.3612C24.9091 11.0055 24.9091 13.4683 23.1679 14.1126L17.4209 16.2392C16.8734 16.4418 16.4418 16.8734 16.2392 17.4209L14.1126 23.1679C13.4683 24.9091 11.0055 24.9091 10.3612 23.1679L8.23461 17.4209C8.03204 16.8734 7.60042 16.4418 7.05298 16.2392L1.30593 14.1126C-0.43531 13.4683 -0.435308 11.0055 1.30593 10.3612L7.05298 8.23461C7.60042 8.03204 8.03204 7.60042 8.23461 7.05298L10.3612 1.30593Z"/>
+</defs>
+</svg>
