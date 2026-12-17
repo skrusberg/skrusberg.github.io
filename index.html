@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Imbue:opsz,wght@10..100,500..700&family=Roboto+Condensed:ital,wght@0,400;0,500;0,700;1,400&family=Roboto:wght@700&display=swap">
     <link rel="stylesheet" href="style.css">
   </head>
-  <body>
+  <body class="accent-3d">
     <header class="topbar">
       <a class="brand" href="index.html" aria-label="Svante Krusberg, home">
         <img class="brand__icon" src="assets/img/ui/avatar.webp" alt="" width="44" height="44">
@@ -28,10 +28,10 @@
           <span></span><span></span><span></span>
         </button>
         <div class="menu__panel" id="site-menu">
-          <a class="chip-button" href="3d-art.html">3D Art</a>
-          <a class="chip-button" href="ux-design.html">UX Design</a>
-          <a class="chip-button" href="motion-design.html">Motion Design</a>
-          <a class="chip-button" href="about.html">About me</a>
+          <a class="chip-button c-3d" href="3d-art.html">3D Art</a>
+          <a class="chip-button c-ux" href="ux-design.html">UX Design</a>
+          <a class="chip-button c-motion" href="motion-design.html">Motion Design</a>
+          <a class="chip-button c-gamedev" href="about.html">About me</a>
         </div>
       </nav>
     </header>
@@ -48,10 +48,10 @@
           <p class="lead">Driven, passionate and joyful artist, designer and developer specializing in 3D art with an immense interest for game development.</p>
         </div>
         <ul class="areas">
-          <li><a href="3d-art.html"><img src="assets/icons/star-3d.svg" alt="">3D Art</a></li>
-          <li><a href="ux-design.html"><img src="assets/icons/star-ux.svg" alt="">UX-design</a></li>
-          <li><a href="moose-lost-in-the-woods.html"><img src="assets/icons/star-gamedev.svg" alt="">Game Development</a></li>
-          <li><a href="motion-design.html"><img class="dot" src="assets/icons/dot-motion.svg" alt="">Motion Design</a></li>
+          <li class="c-3d"><a href="3d-art.html"><img src="assets/icons/star-3d.svg" alt="">3D Art</a></li>
+          <li class="c-ux"><a href="ux-design.html"><img src="assets/icons/star-ux.svg" alt="">UX-design</a></li>
+          <li class="c-gamedev"><a href="moose-lost-in-the-woods.html"><img src="assets/icons/star-gamedev.svg" alt="">Game Development</a></li>
+          <li class="c-motion"><a href="motion-design.html"><img class="dot" src="assets/icons/dot-motion.svg" alt="">Motion Design</a></li>
         </ul>
       </section>
 
@@ -95,7 +95,7 @@
       <section class="statement reveal">
         <p class="eyebrow">Game artist at Filimundus · Stockholm</p>
         <p class="statement__text">I make stylized 3D characters, creatures and worlds, and jump in head first wherever a production needs me: from UX/UI and VFX to level design and content.</p>
-        <a class="pill-link" href="about.html">More about me <span aria-hidden="true">→</span></a>
+        <a class="pill-link c-gamedev" href="about.html">More about me <span aria-hidden="true">→</span></a>
       </section>
 
       <footer class="footer" id="contact">
