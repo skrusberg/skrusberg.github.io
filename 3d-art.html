@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>3D Art – Svante Krusberg</title>
+    <meta name="description" content="3D art portfolio of Svante Krusberg: characters, creatures and game assets.">
+    <meta property="og:title" content="3D Art – Svante Krusberg">
+    <meta property="og:description" content="3D art portfolio of Svante Krusberg: characters, creatures and game assets.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="assets/img/thumbs/demon.webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Imbue:opsz,wght@10..100,500..700&family=Roboto+Condensed:ital,wght@0,400;0,500;0,700;1,400&family=Roboto:wght@700&display=swap">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body class="accent-3d">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Svante Krusberg, home">
+        <img class="brand__icon" src="assets/img/ui/avatar.webp" alt="" width="44" height="44">
+        <span class="brand__text">
+          <span class="brand__name">Svante Krusberg</span>
+          <span class="brand__title">Game Artist &amp; Designer</span>
+        </span>
+      </a>
+      <nav class="menu" aria-label="Main">
+        <button class="menu__button" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="menu__panel" id="site-menu">
+          <a class="chip-button c-3d" href="3d-art.html" aria-current="page">3D Art</a>
+          <a class="chip-button c-ux" href="ux-design.html">UX Design</a>
+          <a class="chip-button c-motion" href="motion-design.html">Motion Design</a>
+          <a class="chip-button c-gamedev" href="about.html">About me</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <h1 class="visually-hidden">3D Art</h1>
+      <section class="container">
+        <a class="feature" href="handpainted-demon.html">
+          <div class="feature__image"><img src="assets/img/home/demon-highlight.webp" alt="Handpainted Demon character render"></div>
+          <h2>Highlighted project – Handpainted Demon</h2>
+          <p>A stylized, hand-painted demon character, built as a real-time asset.</p>
+        </a>
+      </section>
+
+      <ul class="project-grid reveal">
+          <li>
+            <a class="project-card" href="handpainted-demon.html">
+              <div class="project-card__image"><img src="assets/img/thumbs/demon.webp" alt="" loading="lazy"></div>
+              <h3>Handpainted Demon</h3>
+              <p>Stylized hand-painted character</p>
+            </a>
+          </li>
+          <li>
+            <a class="project-card" href="moose-lost-in-the-woods.html">
+              <div class="project-card__image"><img src="assets/img/thumbs/moose.webp" alt="" loading="lazy"></div>
+              <h3>Moose Lost in the Woods</h3>
+              <p>Character art, animation &amp; level design</p>
+            </a>
+          </li>
+          <li>
+            <a class="project-card" href="lovecraftian-monster.html">
+              <div class="project-card__image"><img src="assets/img/thumbs/lovecraft.webp" alt="" loading="lazy"></div>
+              <h3>Lovecraftian Monster</h3>
+              <p>University work</p>
+            </a>
+          </li>
+          <li>
+            <a class="project-card" href="brio-halloween-update.html">
+              <div class="project-card__image"><img src="assets/img/thumbs/halloween.webp" alt="" loading="lazy"></div>
+              <h3>BRIO Halloween Update</h3>
+              <p>BRIO World - Railway</p>
+            </a>
+          </li>
+          <li>
+            <a class="project-card" href="brio-dinosaur-update.html">
+              <div class="project-card__image"><img src="assets/img/thumbs/dino.webp" alt="" loading="lazy"></div>
+              <h3>BRIO Dinosaur Update</h3>
+              <p>BRIO World - Railway</p>
+            </a>
+          </li>
+          <li>
+            <a class="project-card" href="brio-premium-trains.html">
+              <div class="project-card__image"><img src="assets/img/thumbs/premium.webp" alt="" loading="lazy"></div>
+              <h3>BRIO Premium Trains</h3>
+              <p>BRIO World - Railway</p>
+            </a>
+          </li>
+      </ul>
+
+      <footer class="footer" id="contact">
+        <h2>Contact</h2>
+        <div class="footer__links">
+          <a href="mailto:skrusberg@gmail.com">skrusberg@gmail.com</a>
+          <a href="https://www.linkedin.com/in/svante-krusberg/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://svantekrusberg.artstation.com/" target="_blank" rel="noopener">ArtStation</a>
+        </div>
+      </footer>
+    </main>
+
+    <script src="main.js" defer></script>
+  </body>
+</html>

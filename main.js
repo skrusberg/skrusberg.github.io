@@ -1,0 +1,110 @@
+// Small progressive enhancements: dropdown menu, carousel arrows, scroll effects.
+(function () {
+  // Dropdown menu (prototype: MenuButton → open overlay; click outside → close)
+  var button = document.querySelector('.menu__button');
+  var panel = document.getElementById('site-menu');
+  if (button && panel) {
+    var setOpen = function (open) {
+      button.setAttribute('aria-expanded', String(open));
+      panel.classList.toggle('is-open', open);
+      if (open) { var first = panel.querySelector('a'); if (first) first.focus({ preventScroll: true }); }
+    };
+    button.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setOpen(button.getAttribute('aria-expanded') !== 'true');
+    });
+    document.addEventListener('click', function (e) {
+      if (!panel.contains(e.target)) setOpen(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && panel.classList.contains('is-open')) { setOpen(false); button.focus(); }
+    });
+  }
+
+  // Top bar shadow once the page scrolls
+  var topbar = document.querySelector('.topbar');
+  if (topbar) {
+    var onScroll = function () { topbar.classList.toggle('is-scrolled', window.scrollY > 8); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  // Infinite carousel: real slides are flanked by clones on both sides; when the
+  // scroll comes to rest on a clone we jump (invisibly) to the matching real slide.
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.carousel').forEach(function (carousel) {
+    var track = carousel.querySelector('.carousel__track');
+    var originals = Array.prototype.slice.call(track.querySelectorAll('.slide'));
+    var n = originals.length;
+    if (n < 2) return;
+    var makeClone = function (s) {
+      var c = s.cloneNode(true);
+      c.setAttribute('aria-hidden', 'true');
+      c.setAttribute('tabindex', '-1');
+      c.querySelectorAll('img').forEach(function (img) { img.loading = 'lazy'; });
+      return c;
+    };
+    originals.forEach(function (s) { track.appendChild(makeClone(s)); });
+    for (var k = n - 1; k >= 0; k--) track.insertBefore(makeClone(originals[k]), track.firstChild);
+    var slides = track.querySelectorAll('.slide');
+
+    var offsetFor = function (i) { return slides[i].offsetLeft - (track.clientWidth - slides[i].offsetWidth) / 2; };
+    var jump = function (left) {
+      track.style.scrollBehavior = 'auto';
+      track.scrollLeft = left;
+      track.offsetHeight; // flush
+      track.style.scrollBehavior = '';
+    };
+    var current = function () {
+      var center = track.scrollLeft + track.clientWidth / 2, best = 0, bestDist = Infinity;
+      slides.forEach(function (s, i) {
+        var d = Math.abs(s.offsetLeft + s.offsetWidth / 2 - center);
+        if (d < bestDist) { bestDist = d; best = i; }
+      });
+      return best;
+    };
+    var period = function () { return slides[n].offsetLeft - slides[0].offsetLeft; };
+    var normalize = function () {
+      var i = current();
+      if (i < n) jump(track.scrollLeft + period());
+      else if (i >= 2 * n) jump(track.scrollLeft - period());
+    };
+    var settle;
+    if ('onscrollend' in window) track.addEventListener('scrollend', normalize);
+    else track.addEventListener('scroll', function () { clearTimeout(settle); settle = setTimeout(normalize, 140); }, { passive: true });
+
+    var start = function () { jump(offsetFor(n)); };
+    if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+    window.addEventListener('resize', function () { jump(offsetFor(current())); });
+
+    var go = function (dir) {
+      normalize();
+      track.scrollTo({ left: offsetFor(current() + dir), behavior: reduceMotion ? 'auto' : 'smooth' });
+    };
+    var prev = carousel.querySelector('.carousel__arrow--prev');
+    var next = carousel.querySelector('.carousel__arrow--next');
+    if (prev) prev.addEventListener('click', function () { go(-1); });
+    if (next) next.addEventListener('click', function () { go(1); });
+
+    // Gentle autoplay, paused while the visitor is hovering, focusing or touching it
+    if (!reduceMotion) {
+      var paused = false;
+      ['mouseenter', 'focusin', 'touchstart'].forEach(function (e) { carousel.addEventListener(e, function () { paused = true; }, { passive: true }); });
+      ['mouseleave', 'focusout', 'touchend'].forEach(function (e) { carousel.addEventListener(e, function () { paused = false; }, { passive: true }); });
+      setInterval(function () { if (!paused && !document.hidden) go(1); }, 6000);
+    }
+  });
+
+  // Fade sections in as they scroll into view
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { entry.target.classList.add('is-visible'); io.unobserve(entry.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('is-visible'); });
+  }
+})();
