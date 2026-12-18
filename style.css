@@ -60,19 +60,13 @@ body {
   line-height: 1.5;
   background-color: var(--bg);
   /* Background: subtle top→bottom lift, as in the Figma frames */
-  background-image: linear-gradient(180deg, rgba(0, 0, 0, 0.15) 0%, rgba(74, 74, 74, 0.15) 100%);
-}
-
-/* Paper grain overlay (Figma: 343px tile, multiply, 8% opacity) */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: url('assets/img/ui/texture-noise.png') 0 0 / 343px 343px;
-  opacity: 0.08;
-  mix-blend-mode: multiply;
+  /* Paper grain (Figma: 343px noise tile, multiply, 8% opacity), pre-baked into a
+     transparent tile so it scrolls with the page: no fixed full-screen blend layer
+     that the browser has to re-composite on every scroll frame. */
+  background-image:
+    url('assets/img/ui/texture-grain.png'),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.15) 0%, rgba(74, 74, 74, 0.15) 100%);
+  background-size: 343px 343px, auto;
 }
 
 img { max-width: 100%; display: block; }
@@ -223,9 +217,10 @@ p { margin: 0; }
   isolation: isolate;
   overflow: hidden;
   color: var(--white);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.035) 100%);
-  -webkit-backdrop-filter: blur(24px) saturate(120%);
-  backdrop-filter: blur(24px) saturate(120%);
+  /* No live backdrop blur here: these buttons sit on the flat dark page, where a
+     blur looks identical but costs a GPU pass on every frame. A matching tint
+     keeps the frosted look. */
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.035) 100%), rgba(16, 16, 16, 0.55);
   border: 1px solid rgba(255, 255, 255, 0.09);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 6px 20px rgba(0, 0, 0, 0.3);
   transition: transform 0.25s ease, border-color 0.3s ease, box-shadow 0.3s ease;
@@ -279,8 +274,10 @@ p { margin: 0; }
 .pill-link:active,
 .menu__button:active { transform: scale(0.97); }
 
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .glass, .chip-button, .pill-link, .menu__button, .carousel__arrow { background-color: rgba(40, 40, 40, 0.92); }
+/* The carousel arrows float over moving images, so they keep a (light) real blur */
+.carousel__arrow {
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
 }
 
 /* Thumbnails and image cards: a soft glow in the same category color */

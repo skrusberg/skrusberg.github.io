@@ -91,7 +91,12 @@
       var paused = false;
       ['mouseenter', 'focusin', 'touchstart'].forEach(function (e) { carousel.addEventListener(e, function () { paused = true; }, { passive: true }); });
       ['mouseleave', 'focusout', 'touchend'].forEach(function (e) { carousel.addEventListener(e, function () { paused = false; }, { passive: true }); });
-      setInterval(function () { if (!paused && !document.hidden) go(1); }, 6000);
+      // ...and while it is scrolled out of view, so it never competes with page scrolling
+      var inView = true;
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) { inView = entries[0].isIntersecting; }, { threshold: 0.5 }).observe(carousel);
+      }
+      setInterval(function () { if (!paused && inView && !document.hidden) go(1); }, 6000);
     }
   });
 
