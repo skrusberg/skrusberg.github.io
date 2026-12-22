@@ -113,3 +113,19 @@
     reveals.forEach(function (el) { el.classList.add('is-visible'); });
   }
 })();
+
+// Sketchfab: load the 3D viewer only when the visitor clicks the preview,
+// so the page stays light and no third-party script runs on page load.
+document.querySelectorAll('.sketchfab[data-sketchfab]').forEach(function (box) {
+  var button = box.querySelector('.sketchfab__load');
+  if (!button) return;
+  button.addEventListener('click', function () {
+    var frame = document.createElement('iframe');
+    frame.src = 'https://sketchfab.com/models/' + box.getAttribute('data-sketchfab') + '/embed?autostart=1&ui_theme=dark&dnt=1';
+    frame.title = box.getAttribute('data-title') || '3D model';
+    frame.allow = 'autoplay; fullscreen; xr-spatial-tracking';
+    frame.setAttribute('allowfullscreen', '');
+    box.replaceChild(frame, button);
+    frame.focus();
+  });
+});
