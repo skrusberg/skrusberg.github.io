@@ -17,7 +17,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Imbue:opsz,wght@10..100,500..700&family=Roboto+Condensed:ital,wght@0,400;0,500;0,700;1,400&family=Roboto:wght@700&display=swap">
-    <link rel="stylesheet" href="style.css?v=2c08e62b">
+    <script>document.documentElement.classList.add('js')</script>
+    <link rel="stylesheet" href="style.css?v=1348e510">
   </head>
   <body class="accent-motion">
     <header class="topbar">
@@ -45,19 +46,19 @@
     <main>
       <h1 class="visually-hidden">Motion Design</h1>
       <section class="container motion-block">
-        <div class="placeholder placeholder--wide">Showreel coming soon</div>
-        <h2>Digital content creation that conveys quality</h2>
+        <div class="placeholder placeholder--wide reveal">Showreel coming soon</div>
+        <h2 class="reveal">Digital content creation that conveys quality</h2>
       </section>
-      <section class="container motion-block reveal">
-        <div class="motion-shorts">
+      <section class="container motion-block">
+        <div class="motion-shorts reveal-group">
           <div class="placeholder placeholder--tall">Short #1</div>
           <div class="placeholder placeholder--tall">Short #2</div>
           <div class="placeholder placeholder--tall">Short #3</div>
         </div>
-        <h2>Short form content that resonates with users</h2>
+        <h2 class="reveal">Short form content that resonates with users</h2>
       </section>
 
-      <footer class="footer" id="contact">
+      <footer class="footer reveal-group" id="contact">
         <h2>Contact</h2>
         <div class="footer__links">
           <a href="mailto:skrusberg@gmail.com">skrusberg@gmail.com</a>
@@ -67,6 +68,6 @@
       </footer>
     </main>
 
-    <script src="main.js?v=3a838197" defer></script>
+    <script src="main.js?v=2090d901" defer onerror="document.documentElement.classList.remove('js')"></script>
   </body>
 </html>

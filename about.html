@@ -16,7 +16,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Imbue:opsz,wght@10..100,500..700&family=Roboto+Condensed:ital,wght@0,400;0,500;0,700;1,400&family=Roboto:wght@700&display=swap">
-    <link rel="stylesheet" href="style.css?v=2c08e62b">
+    <script>document.documentElement.classList.add('js')</script>
+    <link rel="stylesheet" href="style.css?v=1348e510">
   </head>
   <body class="accent-gamedev">
     <header class="topbar">
@@ -42,7 +43,7 @@
 
     <main>
       <section class="about-hero container">
-        <div class="about-hero__text">
+        <div class="about-hero__text reveal-group">
           <p class="eyebrow">About me</p>
           <h1>I make stylized 3D characters, creatures and worlds for games.</h1>
           <p class="lead">Generalist 3D artist with a passion for characters, creatures, props and game development. Previously Game Artist at Filimundus in Stockholm, now open to new roles.</p>
@@ -52,12 +53,12 @@
             <li><a class="gradient-link" href="assets/KrusbergSvante_CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a></li>
           </ul>
         </div>
-        <figure class="about-hero__photo">
+        <figure class="about-hero__photo reveal">
           <img src="assets/img/home/pfp.webp" alt="Portrait of Svante Krusberg" decoding="async">
         </figure>
       </section>
 
-      <section class="container story reveal">
+      <section class="container story reveal-group">
         <div class="story__block">
           <h2>The short version</h2>
           <p>Driven, passionate and joyful: I’m a hands-on team player, which in practice translates to me jumping in head first wherever I’m needed in productions. My home base is stylized 3D, but I’ve also done UX/UI, VFX, 2D animation, level design and content creation.</p>
@@ -77,9 +78,9 @@
         <p class="story__signoff">Thanks for stopping by!</p>
       </section>
 
-      <section class="container about-section reveal" id="experience">
-        <h2 class="section-label">Experience</h2>
-        <ol class="timeline">
+      <section class="container about-section" id="experience">
+        <h2 class="section-label reveal">Experience</h2>
+        <ol class="timeline reveal-group">
           <li>
             <div class="timeline__when">Feb 2024 – Apr 2026</div>
             <div>
@@ -114,28 +115,28 @@
         </ol>
       </section>
 
-      <section class="container about-section reveal">
-        <h2 class="section-label">Education</h2>
-        <ol class="timeline timeline--compact">
+      <section class="container about-section">
+        <h2 class="section-label reveal">Education</h2>
+        <ol class="timeline timeline--compact reveal-group">
           <li><div class="timeline__when">2021 – 2024</div><div><h3>Södertörn University</h3><p>BSc in Media Technology: Game Design and Graphics</p></div></li>
           <li><div class="timeline__when">2020 – 2021</div><div><h3>Jakobsbergs Folkhögskola</h3><p>Base in Fine Arts</p></div></li>
           <li><div class="timeline__when">2017 – 2020</div><div><h3>NTI Stockholm</h3><p>Technical program, Game Development</p></div></li>
         </ol>
       </section>
 
-      <section class="container about-section reveal">
-        <h2 class="section-label">Toolbox</h2>
+      <section class="container about-section">
+        <h2 class="section-label reveal">Toolbox</h2>
         <div class="toolbox">
           <div>
-            <h3>Skills</h3>
-            <ul class="tags">
+            <h3 class="reveal">Skills</h3>
+            <ul class="tags reveal-group">
               <li>Character Modeling</li><li>Modeling</li><li>Texturing</li><li>Animation</li><li>Level Design</li><li>UX/UI</li>
               <li>Game Development</li><li>C# Programming</li><li>Content Creation</li><li>Project Management</li><li>SCRUM</li><li>QA</li>
             </ul>
           </div>
           <div>
-            <h3>Software</h3>
-            <ul class="software">
+            <h3 class="reveal">Software</h3>
+            <ul class="software reveal-group">
             <li title="Blender"><img src="assets/img/ui/sw-01.png" alt="Blender" width="36" height="36" decoding="async"><span>Blender</span></li>
             <li title="Maya"><img src="assets/img/ui/sw-02.png" alt="Maya" width="36" height="36" decoding="async"><span>Maya</span></li>
             <li title="3DCoat Textura"><img src="assets/img/ui/sw-03.png" alt="3DCoat Textura" width="36" height="36" decoding="async"><span>3DCoat Textura</span></li>
@@ -152,7 +153,7 @@
         </div>
       </section>
 
-      <section class="container cta reveal">
+      <section class="container cta reveal-group">
         <h2>Let’s make something together.</h2>
         <p class="lead">I’m always happy to talk games, art and new projects.</p>
         <p class="cta__links">
@@ -162,7 +163,7 @@
         </p>
       </section>
 
-      <footer class="footer" id="contact">
+      <footer class="footer reveal-group" id="contact">
         <h2>Contact</h2>
         <div class="footer__links">
           <a href="mailto:skrusberg@gmail.com">skrusberg@gmail.com</a>
@@ -172,6 +173,6 @@
       </footer>
     </main>
 
-    <script src="main.js?v=3a838197" defer></script>
+    <script src="main.js?v=2090d901" defer onerror="document.documentElement.classList.remove('js')"></script>
   </body>
 </html>

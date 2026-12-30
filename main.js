@@ -100,17 +100,32 @@
     }
   });
 
-  // Fade sections in as they scroll into view
-  var reveals = document.querySelectorAll('.reveal');
+  // Content rises in as it comes into view (see "Motion" in style.css). Elements that
+  // arrive together follow each other, and the last one starts within half a second.
+  var reveals = document.querySelectorAll('.reveal, .reveal-group > *');
+  var show = function (el) { el.classList.add('is-visible'); };
+  // Wait briefly for a picture that is still loading, so it doesn't pop in afterwards
+  var showWhenLoaded = function (el) {
+    var img = el.matches('img') ? el : Array.prototype.find.call(el.querySelectorAll('img'), function (i) {
+      return !i.closest('.slide[aria-hidden]');
+    });
+    if (!img || img.complete) { show(el); return; }
+    var done = function () { show(el); };
+    img.addEventListener('load', done, { once: true });
+    img.addEventListener('error', done, { once: true });
+    setTimeout(done, 1200);
+  };
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) { entry.target.classList.add('is-visible'); io.unobserve(entry.target); }
-      });
-    }, { rootMargin: '0px 0px -8% 0px' });
+      var arriving = entries.filter(function (entry) { return entry.isIntersecting; });
+      var onScreen = arriving.filter(function (entry) { return entry.boundingClientRect.bottom > 0; });
+      var step = Math.min(70, 500 / onScreen.length);
+      onScreen.forEach(function (entry, i) { entry.target.style.setProperty('--delay', Math.round(i * step) + 'ms'); });
+      arriving.forEach(function (entry) { io.unobserve(entry.target); showWhenLoaded(entry.target); });
+    }, { rootMargin: '100000px 0px -40px 0px' }); // the top margin includes everything already scrolled past
     reveals.forEach(function (el) { io.observe(el); });
   } else {
-    reveals.forEach(function (el) { el.classList.add('is-visible'); });
+    reveals.forEach(show);
   }
 })();
 

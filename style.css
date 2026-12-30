@@ -41,6 +41,13 @@
   --topbar-h: 120px;
   --radius-lg: 34px;
   --radius-md: 24px;
+
+  /* Motion: every animation on the site uses these */
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --t-fast: 0.2s;   /* small controls */
+  --t: 0.35s;       /* cards, glows, dialog */
+  --t-slow: 0.6s;   /* images inside cards */
+  --t-enter: 0.8s;  /* content appearing */
 }
 
 *,
@@ -161,7 +168,7 @@ p { margin: 0; }
   height: 3px;
   border-radius: 3px;
   background: var(--white);
-  transition: transform 0.25s ease, opacity 0.2s ease;
+  transition: transform var(--t-fast) var(--ease), opacity var(--t-fast) var(--ease);
 }
 .menu__button[aria-expanded="true"] span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
 .menu__button[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
@@ -185,13 +192,13 @@ p { margin: 0; }
   opacity: 0;
   visibility: hidden;
   transform: translateY(-8px);
-  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+  transition: opacity var(--t-fast) var(--ease), transform var(--t-fast) var(--ease), visibility 0s linear var(--t-fast);
 }
 .menu__panel.is-open {
   opacity: 1;
   visibility: visible;
   transform: none;
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition: opacity var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
 }
 
 .chip-button {
@@ -225,7 +232,7 @@ p { margin: 0; }
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.035) 100%), rgba(16, 16, 16, 0.55);
   border: 1px solid rgba(255, 255, 255, 0.09);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 6px 20px rgba(0, 0, 0, 0.3);
-  transition: transform 0.25s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  transition: transform var(--t-fast) var(--ease), border-color var(--t) var(--ease), box-shadow var(--t) var(--ease);
 }
 /* colored light, faded in on hover */
 .glass::after,
@@ -242,7 +249,7 @@ p { margin: 0; }
     radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--accent) 55%, transparent) 0%, transparent 70%),
     linear-gradient(180deg, color-mix(in srgb, var(--accent) 22%, transparent), color-mix(in srgb, var(--accent) 6%, transparent));
   opacity: 0;
-  transition: opacity 0.35s ease;
+  transition: opacity var(--t) var(--ease);
   pointer-events: none;
 }
 .glass:hover,
@@ -288,7 +295,7 @@ p { margin: 0; }
 .project-card__image,
 .more-projects a,
 .case__media {
-  transition: box-shadow 0.35s ease, transform 0.35s ease;
+  transition: box-shadow var(--t) var(--ease), transform var(--t) var(--ease);
 }
 .slide:hover .slide__image,
 .feature:hover .feature__image,
@@ -300,7 +307,7 @@ a.case__media:hover {
     0 0 0 1px rgba(255, 255, 255, 0.22),
     0 10px 40px rgba(255, 255, 255, 0.07);
 }
-.project-card h3 { transition: color 0.3s ease; }
+.project-card h3 { transition: color var(--t) var(--ease); }
 .project-card:hover h3 { color: var(--white); }
 
 /* ---------- Page shell ------------------------------------------------- */
@@ -353,7 +360,7 @@ main {
   gap: 8px 28px;
   font-size: var(--h4);
 }
-.footer__links a { color: var(--grey); text-decoration: none; border-bottom: 1px solid transparent; transition: color 0.2s, border-color 0.2s; }
+.footer__links a { color: var(--grey); text-decoration: none; border-bottom: 1px solid transparent; transition: color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease); }
 .footer__links a:hover { color: var(--white); border-color: var(--white); }
 
 /* ---------- Home: hero ------------------------------------------------- */
@@ -379,10 +386,10 @@ main {
   border-radius: 48px;
   overflow: hidden;
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
-  transition: transform 0.4s cubic-bezier(.2, .8, .2, 1), filter 0.3s;
+  transition: transform var(--t) var(--ease), filter var(--t) var(--ease);
 }
 .hero__card img { width: 100%; height: 100%; object-fit: cover; }
-.hero__card::after { content: ''; position: absolute; inset: 0; background: #000; opacity: var(--shade, 0); transition: opacity 0.3s; }
+.hero__card::after { content: ''; position: absolute; inset: 0; background: #000; opacity: var(--shade, 0); transition: opacity var(--t) var(--ease); }
 .hero__card--back  { width: 56%; left: 18%; top: 0;   transform: rotate(7.4deg);   --shade: 0.6; }
 .hero__card--left  { width: 62%; left: 0;   top: 28%; transform: rotate(-20.34deg); --shade: 0.4; }
 .hero__card--front { width: 72%; left: 28%; top: 16%; transform: rotate(15.04deg); }
@@ -412,7 +419,7 @@ main {
   color: var(--grey);
   text-decoration: none;
   opacity: 0.62;
-  transition: opacity 0.2s ease, color 0.2s ease;
+  transition: opacity var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
 }
 .areas a:hover,
 .areas a:focus-visible { opacity: 1; color: var(--white); }
@@ -461,7 +468,7 @@ main {
   border-radius: var(--radius-lg);
   overflow: hidden;
 }
-.slide__image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+.slide__image img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--t-slow) var(--ease); }
 .slide:hover .slide__image img { transform: scale(1.03); }
 .slide h2 { font-size: var(--h2); margin-top: 8px; }
 .slide p { font-size: var(--h4); color: var(--grey-muted); max-width: 40em; }
@@ -498,7 +505,7 @@ main {
   text-decoration: none;
 }
 .feature__image { aspect-ratio: 16 / 9; border-radius: var(--radius-lg); overflow: hidden; }
-.feature__image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+.feature__image img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--t-slow) var(--ease); }
 .feature:hover .feature__image img { transform: scale(1.03); }
 .feature p { font-size: var(--h4); color: var(--grey-muted); }
 
@@ -532,7 +539,7 @@ main {
   height: 100%;
   object-fit: cover;
   opacity: 0.55;
-  transition: opacity 0.3s ease, transform 0.4s ease;
+  transition: opacity var(--t) var(--ease), transform var(--t) var(--ease);
 }
 .project-card:hover .project-card__image img,
 .project-card:focus-visible .project-card__image img { opacity: 1; }
@@ -580,7 +587,7 @@ main {
   list-style: none;
 }
 .more-projects a { display: block; border-radius: 32px; overflow: hidden; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25); }
-.more-projects img { width: 100%; aspect-ratio: 1; object-fit: cover; transition: transform 0.3s ease; }
+.more-projects img { width: 100%; aspect-ratio: 1; object-fit: cover; transition: transform var(--t) var(--ease); }
 
 /* ---------- UX design ------------------------------------------------ */
 
@@ -658,7 +665,7 @@ main {
   font-size: 1.15rem;
   text-decoration: none;
 }
-.pill-link span { transition: transform 0.2s ease; }
+.pill-link span { transition: transform var(--t-fast) var(--ease); }
 .pill-link:hover span { transform: translateX(4px); }
 
 /* ---------- About ---------------------------------------------------- */
@@ -681,7 +688,7 @@ main {
   aspect-ratio: 4 / 5;
   transform: rotate(3deg);
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
-  transition: transform 0.4s cubic-bezier(.2, .8, .2, 1);
+  transition: transform var(--t) var(--ease);
 }
 .about-hero__photo:hover { transform: rotate(0deg) scale(1.01); }
 .about-hero__photo img { width: 100%; height: 100%; object-fit: cover; }
@@ -850,20 +857,97 @@ main {
   z-index: 50;
   max-width: 150px;
   opacity: 0.7;
-  transition: opacity 0.3s ease;
+  transition: opacity var(--t) var(--ease);
   pointer-events: auto;
 }
 .fixed-bottom-right:hover { opacity: 1; }
 
-/* ---------- Reveal on scroll ----------------------------------------- */
+/* ---------- Motion ---------------------------------------------------- */
+/* Content rises in as it comes into view, on every page.
+   .reveal         this element rises in
+   .reveal-group   each direct child rises in, one after the other
+   main.js adds .is-visible and the --delay. `translate` is separate from `transform`,
+   so elements keep their own rotation and hover movement. */
 
-.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
-.reveal.is-visible { opacity: 1; transform: none; }
+@keyframes rise { from { opacity: 0; translate: 0 var(--rise, 24px); } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes float { to { translate: 0 -9px; } }
+@keyframes shake {
+  20%, 60% { translate: -6px 0; }
+  40%, 80% { translate: 6px 0; }
+}
+
+.is-visible { animation: rise var(--t-enter) var(--ease) var(--delay, 0s) backwards; }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* .js is set in <head>, so without JavaScript everything is simply visible */
+  .js .reveal:not(.is-visible),
+  .js .reveal-group > :not(.is-visible) { opacity: 0; }
+
+  /* Soft cross-fade between pages, in browsers that support it */
+  @view-transition { navigation: auto; }
+  ::view-transition-group(root) { animation-duration: 0.25s; }
+}
+
+/* The home cards keep drifting slightly once they have landed */
+.hero__card.is-visible {
+  animation:
+    rise var(--t-enter) var(--ease) var(--delay, 0s) backwards,
+    float var(--float, 4s) ease-in-out calc(var(--delay, 0s) + var(--t-enter)) infinite alternate;
+}
+.hero__card--left { --float: 4.8s; }
+.hero__card--front { --float: 5.6s; }
+
+/* Image cards lift under the pointer and give a little when pressed */
+@media (hover: hover) {
+  .slide:hover .slide__image,
+  .feature:hover .feature__image,
+  .project-card:hover .project-card__image,
+  .more-projects a:hover,
+  a.case__media:hover { transform: translateY(-5px); }
+}
+.slide:active .slide__image,
+.feature:active .feature__image,
+.project-card:active .project-card__image,
+.more-projects a:active,
+a.case__media:active { transform: scale(0.985); }
+
+/* These have their own press effect, so no grey or blue tap flash on phones */
+.glass, .chip-button, .pill-link, .menu__button, .brand,
+.hero__card, .slide, .feature, .project-card, .more-projects a, a.case__media { -webkit-tap-highlight-color: transparent; }
+
+/* Phone menu: the buttons follow the panel in */
+@media (max-width: 899px) {
+  .menu__panel.is-open .chip-button { --rise: 10px; animation: rise 0.45s var(--ease) backwards; }
+  .menu__panel.is-open .chip-button:nth-child(2) { animation-delay: 0.05s; }
+  .menu__panel.is-open .chip-button:nth-child(3) { animation-delay: 0.1s; }
+  .menu__panel.is-open .chip-button:nth-child(4) { animation-delay: 0.15s; }
+}
+
+/* Playtest: password dialog, wrong password, player */
+.playtest-dialog,
+.playtest-dialog::backdrop {
+  opacity: 0;
+  transition: opacity var(--t) var(--ease), translate var(--t) var(--ease),
+    overlay var(--t) allow-discrete, display var(--t) allow-discrete;
+}
+.playtest-dialog { translate: 0 16px; }
+.playtest-dialog[open],
+.playtest-dialog[open]::backdrop { opacity: 1; translate: none; }
+@starting-style {
+  .playtest-dialog[open] { opacity: 0; translate: 0 16px; }
+  .playtest-dialog[open]::backdrop { opacity: 0; }
+}
+.playtest-form input[aria-invalid="true"] { animation: shake 0.35s ease-in-out; }
+.playtest-player:not([hidden]) { animation: fade var(--t-enter) var(--ease); }
+.playtest-loading { transition: opacity var(--t-slow) var(--ease), display var(--t-slow) allow-discrete; }
+.playtest-loading[hidden] { opacity: 0; }
+
+.sketchfab iframe { animation: fade var(--t-enter) var(--ease); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { transition: none !important; animation: none !important; }
-  .reveal { opacity: 1; transform: none; }
+  *, *::before, *::after, ::backdrop { transition: none !important; animation: none !important; }
 }
 
 /* ---------- Responsive ---------------------------------------------- */
@@ -920,13 +1004,13 @@ main {
 /* Click-to-load Sketchfab viewer: no third-party script until the visitor asks for it */
 .sketchfab { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius-lg); overflow: hidden; background: #000; }
 .sketchfab__load { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
-.sketchfab__load img { width: 100%; height: 100%; object-fit: cover; transition: opacity 0.3s ease; }
+.sketchfab__load img { width: 100%; height: 100%; object-fit: cover; transition: opacity var(--t) var(--ease); }
 .sketchfab__load:hover img, .sketchfab__load:focus-visible img { opacity: 0.85; }
 .sketchfab__hint { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); padding: 8px 16px; border-radius: 999px; background: rgba(20, 20, 20, 0.75); border: 1px solid rgba(255, 255, 255, 0.12); color: var(--white); font: inherit; font-size: 1rem; white-space: nowrap; }
 .sketchfab iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
 /* Text links: quiet white underline instead of bright category blue */
-.gradient-link { background: none; color: var(--white); -webkit-background-clip: border-box; background-clip: border-box; text-decoration: underline; text-decoration-color: rgba(240, 240, 240, 0.4); text-underline-offset: 3px; transition: text-decoration-color 0.2s; }
+.gradient-link { background: none; color: var(--white); -webkit-background-clip: border-box; background-clip: border-box; text-decoration: underline; text-decoration-color: rgba(240, 240, 240, 0.4); text-underline-offset: 3px; transition: text-decoration-color var(--t-fast) var(--ease); }
 .gradient-link:hover { text-decoration-color: var(--white); }
 
 /* Readable grid captions */
