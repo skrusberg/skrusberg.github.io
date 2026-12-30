@@ -1,0 +1,5 @@
+# Raw game exports must never be committed: this repository is public.
+# Encrypt them with tools/encrypt-playtest.mjs instead.
+/Racelite*/
+*.pck
+*.wasm
