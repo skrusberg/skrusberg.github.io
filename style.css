@@ -18,6 +18,7 @@
   --c-ux: #98c751;
   --c-gamedev: #e8793f;
   --c-motion: #b751c7;
+  --c-playtest: #b751c7;
   --accent: #e4e4e4;   /* neutral glow for everything but the menu categories */
   --glow: 0.45;        /* overlay strength */
   --glow-shadow: 12%;  /* outer glow strength */
@@ -100,6 +101,7 @@ p { margin: 0; }
 .chip-button.c-ux { --accent: var(--c-ux); }
 .chip-button.c-motion { --accent: var(--c-motion); }
 .chip-button.c-gamedev { --accent: var(--c-gamedev); }
+.chip-button.c-playtest { --accent: var(--c-playtest); }
 
 /* ---------- Top bar ---------------------------------------------------- */
 
@@ -837,7 +839,7 @@ main {
   background: #000;
   font-size: var(--h4);
 }
-.playtest-loading progress { width: min(320px, 60%); accent-color: var(--c-gamedev); }
+.playtest-loading progress { width: min(320px, 60%); accent-color: var(--c-playtest); }
 
 /* ---------- Decorative ----------------------------------------------- */
 
