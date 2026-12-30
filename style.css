@@ -755,6 +755,54 @@ main {
 
 .simple-page { text-align: center; display: flex; flex-direction: column; gap: 16px; align-items: center; min-height: 50vh; justify-content: center; }
 
+/* ---------- Racelite playtest ----------------------------------------- */
+
+.playtest-gate[hidden],
+.playtest-player[hidden],
+.playtest-loading[hidden],
+#playtest-fullscreen[hidden] { display: none; }
+.playtest-form { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 16px; width: 100%; }
+.playtest-form input {
+  flex: 0 1 320px;
+  min-width: 0;
+  padding: 14px 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(16, 16, 16, 0.55);
+  color: var(--white);
+  font: inherit;
+  font-size: 1.15rem;
+}
+.playtest-form input::placeholder { color: var(--grey); }
+.playtest-form input[aria-invalid="true"] { border-color: var(--c-gamedev); }
+.playtest-form button,
+#playtest-fullscreen { font-family: inherit; cursor: pointer; }
+.playtest-form button:disabled { opacity: 0.6; cursor: progress; }
+.playtest-message { min-height: 1.5em; font-size: 1.1rem; }
+.playtest-player { display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.playtest-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: #000;
+}
+.playtest-stage:fullscreen { border-radius: 0; }
+.playtest-stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.playtest-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: #000;
+  font-size: var(--h4);
+}
+.playtest-loading progress { width: min(320px, 60%); accent-color: var(--c-gamedev); }
+
 /* ---------- Decorative ----------------------------------------------- */
 
 .fixed-bottom-right {
