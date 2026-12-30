@@ -1,17 +1,20 @@
 #!/usr/bin/env node
-// Encrypts a Godot web export so it can sit in this public repository.
+// Encrypts a game's playtest builds so they can sit in a public repository.
 //
-//   node tools/encrypt-playtest.mjs <path to the export folder>
+//   node tools/encrypt-playtest.mjs <game> <web export folder> [Windows build .zip]
 //
-// It asks for the playtest password and replaces assets/playtest/racelite/.
-// Keep the export folder itself OUTSIDE this repository: anything committed
-// here is public, also after it has been deleted again.
+// <game> is the part after # on its card in playtest.html, for example racelite.
+// Without a Windows .zip the game has no download button.
+// It asks for the playtest password and replaces <game>/ in the playtest-builds
+// repository, which must be cloned next to this one. Publish it as its README says.
+// Keep the builds themselves OUTSIDE both repositories: anything committed
+// there is public, also after it has been deleted again.
 //
 // Format: the exported files are joined, gzipped, cut into parts and encrypted
-// with AES-256-GCM. The key is derived from the password with PBKDF2-SHA256.
+// with AES-256-GCM. The Windows .zip is cut and encrypted the same way. The key is derived from the password with PBKDF2-SHA256.
 // Nothing in the output reveals the password or the names of the files.
 import { readFileSync, readdirSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
-import { join, resolve, dirname } from 'node:path';
+import { join, resolve, dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { randomBytes, pbkdf2Sync, createCipheriv } from 'node:crypto';
@@ -21,7 +24,6 @@ import { Writable } from 'node:stream';
 const ITERATIONS = 2_000_000;
 const PART_SIZE = 8 * 1024 * 1024;
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const OUT = join(REPO, 'assets/playtest/racelite');
 
 const fail = (message) => { console.error(message); process.exit(1); };
 
@@ -35,8 +37,14 @@ function askPassword() {
   });
 }
 
-const source = process.argv[2] && resolve(process.argv[2]);
-if (!source || !existsSync(source)) fail('Usage: node tools/encrypt-playtest.mjs <path to the export folder>');
+const [game, sourceArg, windowsArg] = process.argv.slice(2);
+const source = sourceArg && resolve(sourceArg);
+if (!/^[a-z0-9-]+$/.test(game ?? '') || !source || !existsSync(source)) fail('Usage: node tools/encrypt-playtest.mjs <game> <web export folder> [Windows build .zip]');
+const BUILDS = resolve(REPO, '../playtest-builds');
+if (!existsSync(join(BUILDS, '.git'))) fail(`Clone the playtest-builds repository to ${BUILDS} first.`);
+const OUT = join(BUILDS, game);
+const windowsZip = windowsArg && resolve(windowsArg);
+if (windowsZip && (!existsSync(windowsZip) || !windowsZip.endsWith('.zip'))) fail(`Not a .zip file: ${windowsZip}`);
 
 const names = readdirSync(source);
 const pages = names.filter((n) => n.endsWith('.html'));
@@ -75,14 +83,22 @@ function encrypt(data, label) {
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 const id = randomBytes(6).toString('hex'); // new file names per build, so caches never mix builds
-const parts = [];
-for (let at = 0; at < packed.length; at += PART_SIZE) {
-  const sealed = encrypt(packed.subarray(at, at + PART_SIZE), `part-${parts.length}`);
-  const file = `${id}-${parts.length}.bin`;
-  writeFileSync(join(OUT, file), sealed);
-  parts.push({ file, size: sealed.length });
+function writeParts(data, label, prefix) {
+  const parts = [];
+  for (let at = 0; at < data.length; at += PART_SIZE) {
+    const sealed = encrypt(data.subarray(at, at + PART_SIZE), `${label}-${parts.length}`);
+    const file = `${prefix}-${parts.length}.bin`;
+    writeFileSync(join(OUT, file), sealed);
+    parts.push({ file, size: sealed.length });
+  }
+  return parts;
 }
-const manifest = { config, parts: parts.length, files: files.map((f) => ({ name: f.name, size: f.data.length })) };
+const parts = writeParts(packed, 'part', id);
+let windows = null;
+if (windowsZip) {
+  windows = { name: basename(windowsZip), parts: writeParts(readFileSync(windowsZip), 'windows', `${id}-w`) };
+}
+const manifest = { config, windows, parts: parts.length, files: files.map((f) => ({ name: f.name, size: f.data.length })) };
 writeFileSync(join(OUT, 'bundle.json'), JSON.stringify({
   iterations: ITERATIONS,
   salt: salt.toString('base64'),
@@ -91,3 +107,4 @@ writeFileSync(join(OUT, 'bundle.json'), JSON.stringify({
 }, null, 2) + '\n');
 
 console.log(`Encrypted ${files.length} files into ${parts.length} parts (${(packed.length / 1e6).toFixed(1)} MB) in ${OUT}`);
+console.log(windows ? `Encrypted ${windows.name} into ${windows.parts.length} parts` : 'No Windows build given: the page will have no download button.');

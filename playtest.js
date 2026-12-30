@@ -1,19 +1,25 @@
-// Racelite playtest: the build on the server is encrypted (tools/encrypt-playtest.mjs).
+// Playtest Area: the builds on the server are encrypted (tools/encrypt-playtest.mjs).
 // The password is never stored or compared here. It is turned into the decryption
 // key, and a wrong password simply cannot decrypt anything.
 (function () {
-  var BASE = 'assets/playtest/racelite/';
+  // The skrusberg/playtest-builds repository, which GitHub Pages serves under the same address
+  var BUILDS = '/playtest-builds/';
   var form = document.getElementById('playtest-form');
   var input = document.getElementById('playtest-password');
   var button = form.querySelector('button');
   var message = document.getElementById('playtest-message');
-  var gate = document.getElementById('playtest-gate');
+  var intro = document.getElementById('playtest-intro');
+  var grid = document.getElementById('playtest-grid');
+  var dialog = document.getElementById('playtest-dialog');
+  var dialogTitle = document.getElementById('playtest-dialog-title');
+  var title = document.getElementById('playtest-title');
   var player = document.getElementById('playtest-player');
   var stage = document.getElementById('playtest-stage');
   var loading = document.getElementById('playtest-loading');
   var bar = document.getElementById('playtest-progress');
   var status = document.getElementById('playtest-status');
   var fullscreen = document.getElementById('playtest-fullscreen');
+  var windowsButton = document.getElementById('playtest-windows');
   var text = new TextEncoder();
 
   function WrongPassword() {}
@@ -29,8 +35,8 @@
     );
   }
 
-  async function unlock(password) {
-    var response = await fetch(BASE + 'bundle.json', { cache: 'no-cache' });
+  async function unlock(base, password) {
+    var response = await fetch(base + 'bundle.json', { cache: 'no-cache' });
     if (!response.ok) throw new Error('bundle.json: ' + response.status);
     var bundle = await response.json();
     var material = await crypto.subtle.importKey('raw', text.encode(password), 'PBKDF2', false, ['deriveKey']);
@@ -44,11 +50,11 @@
     } catch (e) {
       throw new WrongPassword();
     }
-    return { key: key, parts: bundle.parts, manifest: JSON.parse(new TextDecoder().decode(manifest)) };
+    return { base: base, key: key, parts: bundle.parts, manifest: JSON.parse(new TextDecoder().decode(manifest)) };
   }
 
-  async function download(part, onBytes) {
-    var response = await fetch(BASE + part.file);
+  async function download(base, part, onBytes) {
+    var response = await fetch(base + part.file);
     if (!response.ok) throw new Error(part.file + ': ' + response.status);
     var data = new Uint8Array(part.size), at = 0, reader = response.body.getReader();
     for (;;) {
@@ -69,7 +75,7 @@
     var packed = new ReadableStream({
       pull: async function (controller) {
         if (next === build.parts.length) { controller.close(); return; }
-        var sealed = await download(build.parts[next], function (n) { loaded += n; onProgress(loaded / total); });
+        var sealed = await download(build.base, build.parts[next], function (n) { loaded += n; onProgress(loaded / total); });
         controller.enqueue(new Uint8Array(await decrypt(build.key, sealed, 'part-' + next)));
         next++;
       }
@@ -94,11 +100,45 @@
     return files;
   }
 
+  // The Windows build is encrypted too, so the button needs the key from the password.
+  function offerWindows(build) {
+    var windows = build.manifest.windows;
+    if (!windows) return;
+    var total = windows.parts.reduce(function (sum, p) { return sum + p.size; }, 0);
+    var label = 'Download for Windows (' + Math.round(total / 1e6) + ' MB)';
+    windowsButton.textContent = label;
+    windowsButton.hidden = false;
+    windowsButton.addEventListener('click', async function () {
+      if (windowsButton.disabled) return;
+      windowsButton.disabled = true;
+      var loaded = 0, pieces = [];
+      var onBytes = function (n) {
+        loaded += n;
+        windowsButton.textContent = 'Downloading ' + Math.floor(loaded / total * 100) + '%';
+      };
+      try {
+        for (var i = 0; i < windows.parts.length; i++) {
+          pieces.push(await decrypt(build.key, await download(build.base, windows.parts[i], onBytes), 'windows-' + i));
+        }
+        var link = document.createElement('a');
+        link.href = URL.createObjectURL(new Blob(pieces, { type: 'application/zip' }));
+        link.download = windows.name;
+        link.click();
+        setTimeout(function () { URL.revokeObjectURL(link.href); }, 60000);
+        windowsButton.textContent = label;
+      } catch (err) {
+        console.error(err);
+        windowsButton.textContent = 'Download failed. Try again';
+      }
+      windowsButton.disabled = false;
+    });
+  }
+
   // The game runs in its own frame and gets its files from memory, never from a URL
   // on the server.
-  async function run(config, files) {
+  async function run(name, config, files) {
     var frame = document.createElement('iframe');
-    frame.title = 'Racelite';
+    frame.title = name;
     frame.allow = 'fullscreen; autoplay; gamepad';
     frame.srcdoc = '<!DOCTYPE html><style>html,body,canvas{margin:0;padding:0;border:0}' +
       'body{background:#000;overflow:hidden;touch-action:none}canvas{display:block;outline:none}</style>' +
@@ -141,9 +181,39 @@
 
   function say(words) { message.textContent = words; }
 
+  var game = null;      // { id, name } of the game whose password is being asked for
+  var playing = false;
+
+  // The address decides which game is open (playtest.html#racelite), so a direct link
+  // to one game works and the browser's Back button closes it.
+  function showFromAddress() {
+    if (playing) { location.reload(); return; } // leaves the running game completely
+    var id = location.hash.slice(1);
+    var card = Array.prototype.find.call(grid.querySelectorAll('[data-game]'), function (a) {
+      return a.getAttribute('href') === '#' + id;
+    });
+    if (!card) { if (dialog.open) dialog.close(); return; }
+    game = { id: id, name: card.dataset.game };
+    dialogTitle.textContent = game.name;
+    say('');
+    input.value = '';
+    input.removeAttribute('aria-invalid');
+    button.disabled = false;
+    if (!dialog.open) dialog.showModal();
+  }
+  window.addEventListener('hashchange', showFromAddress);
+
+  document.getElementById('playtest-close').addEventListener('click', function () { dialog.close(); });
+  dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+  dialog.addEventListener('close', function () {
+    if (playing) return;
+    game = null;
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  });
+
   form.addEventListener('submit', async function (e) {
     e.preventDefault();
-    var password = input.value.trim();
+    var password = input.value.trim(), asked = game;
     if (!password || button.disabled) return;
     if (!window.crypto || !crypto.subtle || !window.DecompressionStream) {
       say('This browser is too old for the playtest. Please update it or try another one.');
@@ -154,8 +224,9 @@
     say('Checking…');
     var build;
     try {
-      build = await unlock(password);
+      build = await unlock(BUILDS + asked.id + '/', password);
     } catch (err) {
+      if (game !== asked) return; // closed or switched to another game meanwhile
       button.disabled = false;
       if (err instanceof WrongPassword) {
         say('That password isn’t right. Try again.');
@@ -167,16 +238,21 @@
       }
       return;
     }
+    if (game !== asked) return;
+    playing = true;
     input.value = '';
-    gate.hidden = true;
+    dialog.close();
+    intro.hidden = grid.hidden = true;
+    title.textContent = asked.name;
     player.hidden = false;
     player.scrollIntoView();
+    offerWindows(build);
     try {
       var files = await loadFiles(build, function (share) {
         bar.value = share;
         status.textContent = share < 1 ? 'Loading ' + Math.floor(share * 100) + '%' : 'Starting…';
       });
-      await run(build.manifest.config, files);
+      await run(asked.name, build.manifest.config, files);
       loading.hidden = true;
       fullscreen.hidden = !stage.requestFullscreen;
     } catch (err) {
@@ -193,4 +269,6 @@
       frame.contentDocument.getElementById('canvas').focus();
     }, function () {});
   });
+
+  showFromAddress();
 })();

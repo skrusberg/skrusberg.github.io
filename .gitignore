@@ -1,5 +1,8 @@
 # Raw game exports must never be committed: this repository is public.
-# Encrypt them with tools/encrypt-playtest.mjs instead.
+# Encrypted builds live in the playtest-builds repository (tools/encrypt-playtest.mjs).
 /Racelite*/
+/Mahjolatro*/
+*.exe
 *.pck
 *.wasm
+*.bin

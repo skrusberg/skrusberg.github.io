@@ -3,7 +3,7 @@
 
     python3 tools/version-assets.py
 
-Run it after changing style.css, main.js or racelite-playtest.js. GitHub Pages lets
+Run it after changing style.css, main.js or playtest.js. GitHub Pages lets
 browsers reuse an old copy for a while; a new ?v= makes them fetch the matching one.
 """
 import hashlib
@@ -11,7 +11,7 @@ import pathlib
 import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-ASSETS = ("style.css", "main.js", "racelite-playtest.js")
+ASSETS = ("style.css", "main.js", "playtest.js")
 
 
 def version(name):
