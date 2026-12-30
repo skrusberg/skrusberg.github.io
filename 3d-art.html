@@ -16,7 +16,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Imbue:opsz,wght@10..100,500..700&family=Roboto+Condensed:ital,wght@0,400;0,500;0,700;1,400&family=Roboto:wght@700&display=swap">
-    <link rel="stylesheet" href="style.css?v=2c08e62b">
+    <script>document.documentElement.classList.add('js')</script>
+    <link rel="stylesheet" href="style.css?v=1348e510">
   </head>
   <body class="accent-3d">
     <header class="topbar">
@@ -43,14 +44,14 @@
     <main>
       <h1 class="visually-hidden">3D Art</h1>
       <section class="container">
-        <a class="feature" href="handpainted-demon.html">
+        <a class="feature reveal-group" href="handpainted-demon.html">
           <div class="feature__image"><img src="assets/img/home/demon-highlight.webp" srcset="assets/img/home/demon-highlight-1280.webp 1280w, assets/img/home/demon-highlight.webp 1920w" sizes="(max-width: 1100px) 100vw, 1100px" alt="Handpainted Demon character render" decoding="async"></div>
           <h2>Highlighted project – Handpainted Demon</h2>
           <p>A stylized, hand-painted demon character, built as a real-time asset.</p>
         </a>
       </section>
 
-      <ul class="project-grid reveal">
+      <ul class="project-grid reveal-group">
           <li>
             <a class="project-card" href="handpainted-demon.html">
               <div class="project-card__image"><img src="assets/img/thumbs/demon.webp" alt="" loading="lazy" decoding="async"></div>
@@ -95,7 +96,7 @@
           </li>
       </ul>
 
-      <footer class="footer" id="contact">
+      <footer class="footer reveal-group" id="contact">
         <h2>Contact</h2>
         <div class="footer__links">
           <a href="mailto:skrusberg@gmail.com">skrusberg@gmail.com</a>
@@ -105,6 +106,6 @@
       </footer>
     </main>
 
-    <script src="main.js?v=3a838197" defer></script>
+    <script src="main.js?v=4ae118a5" defer onerror="document.documentElement.classList.remove('js')"></script>
   </body>
 </html>

@@ -16,7 +16,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Imbue:opsz,wght@10..100,500..700&family=Roboto+Condensed:ital,wght@0,400;0,500;0,700;1,400&family=Roboto:wght@700&display=swap">
-    <link rel="stylesheet" href="style.css?v=2c08e62b">
+    <script>document.documentElement.classList.add('js')</script>
+    <link rel="stylesheet" href="style.css?v=1348e510">
   </head>
   <body class="accent-3d">
     <header class="topbar">
@@ -42,8 +43,8 @@
 
     <main>
       <section class="container summary">
-        <div class="summary__thumb"><img src="assets/img/thumbs/demon.webp" alt="" decoding="async"></div>
-        <div>
+        <div class="summary__thumb reveal"><img src="assets/img/thumbs/demon.webp" alt="" decoding="async"></div>
+        <div class="reveal-group">
           <h1>Handpainted Demon</h1>
             <p class="lead">A stylized, hand-painted demon character: modeled, textured and presented as a real-time asset.</p>
             <p class="summary__links"><a class="gradient-link" href="https://sketchfab.com/3d-models/handpainted-demon-character-7c1d73f65e264aae9a70656e02bb2adc" target="_blank" rel="noopener">Sketchfab ↗</a></p>
@@ -51,7 +52,7 @@
       </section>
 
       <div class="container" style="display:flex;flex-direction:column;gap:36px">
-        <figure class="gallery reveal" style="margin:0">
+        <figure class="gallery reveal-group" style="margin:0">
           <img src="assets/img/projects/demon-01.webp" srcset="assets/img/projects/demon-01-1280.webp 1280w, assets/img/projects/demon-01.webp 1920w" sizes="(max-width: 1100px) 100vw, 1100px" alt="Handpainted Demon – image 1" loading="lazy" decoding="async">
           <div class="sketchfab" data-sketchfab="7c1d73f65e264aae9a70656e02bb2adc" data-title="Handpainted Demon Character">
             <button class="sketchfab__load" type="button" aria-label="Open the interactive 3D view of Handpainted Demon">
@@ -60,18 +61,18 @@
             </button>
           </div>
         </figure>
-        <figure class="gallery reveal" style="margin:0">
+        <figure class="gallery reveal-group" style="margin:0">
           <img src="assets/img/projects/demon-03.webp" srcset="assets/img/projects/demon-03-1280.webp 1280w, assets/img/projects/demon-03.webp 1920w" sizes="(max-width: 1100px) 100vw, 1100px" alt="Handpainted Demon – image 3" loading="lazy" decoding="async">
           <img src="assets/img/projects/demon-04.webp" srcset="assets/img/projects/demon-04-1280.webp 1280w, assets/img/projects/demon-04.webp 1920w" sizes="(max-width: 1100px) 100vw, 1100px" alt="Handpainted Demon – image 4" loading="lazy" decoding="async">
         </figure>
-        <figure class="gallery reveal" style="margin:0">
+        <figure class="gallery reveal-group" style="margin:0">
           <img src="assets/img/projects/demon-05.webp" srcset="assets/img/projects/demon-05-1280.webp 1280w, assets/img/projects/demon-05.webp 1920w" sizes="(max-width: 1100px) 100vw, 1100px" alt="Handpainted Demon – image 5" loading="lazy" decoding="async">
         </figure>
       </div>
 
-      <section class="container more-projects reveal">
-        <h2>My other 3D projects:</h2>
-        <ul>
+      <section class="container more-projects">
+        <h2 class="reveal">My other 3D projects:</h2>
+        <ul class="reveal-group">
             <li><a href="moose-lost-in-the-woods.html" title="Moose Lost in the Woods"><img src="assets/img/thumbs/moose.webp" alt="Moose Lost in the Woods" loading="lazy" decoding="async"></a></li>
             <li><a href="lovecraftian-monster.html" title="Lovecraftian Monster"><img src="assets/img/thumbs/lovecraft.webp" alt="Lovecraftian Monster" loading="lazy" decoding="async"></a></li>
             <li><a href="brio-halloween-update.html" title="BRIO Halloween Update"><img src="assets/img/thumbs/halloween.webp" alt="BRIO Halloween Update" loading="lazy" decoding="async"></a></li>
@@ -80,7 +81,7 @@
         </ul>
       </section>
 
-      <footer class="footer" id="contact">
+      <footer class="footer reveal-group" id="contact">
         <h2>Contact</h2>
         <div class="footer__links">
           <a href="mailto:skrusberg@gmail.com">skrusberg@gmail.com</a>
@@ -90,6 +91,6 @@
       </footer>
     </main>
 
-    <script src="main.js?v=3a838197" defer></script>
+    <script src="main.js?v=4ae118a5" defer onerror="document.documentElement.classList.remove('js')"></script>
   </body>
 </html>
