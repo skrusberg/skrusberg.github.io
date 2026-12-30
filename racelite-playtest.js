@@ -170,6 +170,7 @@
     input.value = '';
     gate.hidden = true;
     player.hidden = false;
+    player.scrollIntoView();
     try {
       var files = await loadFiles(build, function (share) {
         bar.value = share;

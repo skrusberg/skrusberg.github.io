@@ -779,10 +779,11 @@ main {
 #playtest-fullscreen { font-family: inherit; cursor: pointer; }
 .playtest-form button:disabled { opacity: 0.6; cursor: progress; }
 .playtest-message { min-height: 1.5em; font-size: 1.1rem; }
-.playtest-player { display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.playtest-player { width: calc(100% - clamp(24px, 4vw, 64px)); display: flex; flex-direction: column; align-items: center; gap: 24px; }
 .playtest-stage {
   position: relative;
-  width: 100%;
+  /* As large as the window allows, with the header and fullscreen button still in view */
+  width: min(100%, max(480px, (100svh - var(--topbar-h) - 110px) * 16 / 9));
   aspect-ratio: 16 / 9;
   overflow: hidden;
   border-radius: var(--radius-md);
