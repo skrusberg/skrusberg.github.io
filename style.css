@@ -8,7 +8,7 @@
   /* Colors (Styleguide → Färgpalett) */
   --white: #f0f0f0;
   --grey: #a8a8a8;
-  --grey-muted: rgba(168, 168, 168, 0.62);
+  --grey-muted: rgba(168, 168, 168, 0.78);
   --grey-soft: rgba(168, 168, 168, 0.8);
   --bg: #060606;
   --surface: #1f1f1f;
@@ -816,4 +816,44 @@ main {
   .project-grid { grid-template-columns: minmax(0, 1fr); padding: 0; }
   .more-projects ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footer { flex-direction: column; gap: 8px; }
+}
+
+/* ---------- Review follow-ups (Dec 2026) ------------------------------ */
+
+/* Proof points under the home hero */
+.proof { list-style: none; margin: 22px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 1.05rem; color: var(--grey); }
+.proof strong { color: var(--white); font-weight: 600; }
+@media (max-width: 760px) { .proof { align-items: center; } }
+
+/* Spec line on project pages */
+.specs { display: flex; flex-wrap: wrap; gap: 10px 32px; margin: 20px 0 0; }
+.specs div { display: flex; flex-direction: column; gap: 2px; }
+.specs dt { font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--grey-muted); }
+.specs dd { margin: 0; font-size: 1.05rem; color: var(--white); }
+
+/* Click-to-load Sketchfab viewer: no third-party script until the visitor asks for it */
+.sketchfab { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius-lg); overflow: hidden; background: #000; }
+.sketchfab__load { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.sketchfab__load img { width: 100%; height: 100%; object-fit: cover; transition: opacity 0.3s ease; }
+.sketchfab__load:hover img, .sketchfab__load:focus-visible img { opacity: 0.85; }
+.sketchfab__hint { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); padding: 8px 16px; border-radius: 999px; background: rgba(20, 20, 20, 0.75); border: 1px solid rgba(255, 255, 255, 0.12); color: var(--white); font: inherit; font-size: 1rem; white-space: nowrap; }
+.sketchfab iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* Text links: quiet white underline instead of bright category blue */
+.gradient-link { background: none; color: var(--white); -webkit-background-clip: border-box; background-clip: border-box; text-decoration: underline; text-decoration-color: rgba(240, 240, 240, 0.4); text-underline-offset: 3px; transition: text-decoration-color 0.2s; }
+.gradient-link:hover { text-decoration-color: var(--white); }
+
+/* Readable grid captions */
+.project-card p { font-size: 0.95rem; color: rgba(240, 240, 240, 0.6); }
+
+/* Desktop: four menu items fit, so show them instead of hiding them behind a button */
+@media (min-width: 900px) {
+  .menu__button { display: none; }
+  .menu__panel {
+    position: static; width: auto; padding: 0; flex-direction: row; gap: 10px;
+    background: none; border: 0; box-shadow: none;
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+    opacity: 1; visibility: visible; transform: none; transition: none;
+  }
+  .menu__panel .chip-button { height: 42px; padding: 0 20px; font-size: 1.1rem; }
 }
