@@ -123,7 +123,16 @@
       onScreen.forEach(function (entry, i) { entry.target.style.setProperty('--delay', Math.round(i * step) + 'ms'); });
       arriving.forEach(function (entry) { io.unobserve(entry.target); showWhenLoaded(entry.target); });
     }, { rootMargin: '100000px 0px -40px 0px' }); // the top margin includes everything already scrolled past
-    reveals.forEach(function (el) { io.observe(el); });
+    // Start once the fonts are in (or after 0.6 s), so headings don't change font mid-way
+    var started = false;
+    var begin = function () {
+      if (started) return;
+      started = true;
+      reveals.forEach(function (el) { io.observe(el); });
+    };
+    setTimeout(begin, 600);
+    document.body.offsetHeight; // laying out the page is what makes the browser request the fonts
+    if (document.fonts) document.fonts.ready.then(begin); else begin();
   } else {
     reveals.forEach(show);
   }
